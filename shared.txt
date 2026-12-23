@@ -3,7 +3,6 @@
 {% if egg == "april" %}
 <ellipse cx="300" cy="330" rx="120" ry="24" fill="#555"/>
 {% else %}
-<ellipse cx="300" cy="338" rx="185" ry="24" fill="#000" opacity="0.55"/>
 {% if usb == "yes" %}
 <!-- Extend the last few cable pixels into the SVG viewport on wide screens. -->
 <image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAABmCAMAAAA5z9tkAAAA0lBMVEUAAAAYGBxAQEBAQEBBQUE+PT09PT0/Pz8mJiQlJSQmJiU6OTk5OTk7Ozs9Pjw9PTw8PDtHRkVGRkVBQUFMS0tOTU1OTk1OTk5PT09QT09JSUhMTExHRkZJSUlBQUBCQkFDQkI7Ozo8PDw9PDw6Ojk6Ojo3NzY5ODc1NDQ0MzMwMDAwLy8vLi4oKCgpKCgoJycjIyMkJCQkJCMiIiEhISEgICAhICAgIB8gHx4gHx8fHx4cHBweHh0eHR0bGhkaGxobGxoaGhkaGhodHBwiIiIhISDGlF04AAAAC3RSTlMAADgyLfn2+EdISgA07csAAAB2SURBVBjT1Y/ZFoFQAACHLFmyU4js+5YU3UsU/v+X6i8cc868zNvAH5FKTCsZsrk8pbJGpVqj3mjSanfQjS69voFpDhhaI8aTKbP5guVqzWa7Y384crLPOBcXz3O53nyEEMj7g+D5Igwj3lLiJ+3zdVALxV+uxtNPDBocZDjzAAAAAElFTkSuQmCC" x="{{ plug_x | plus: 326 }}" y="{{ plug_y }}" width="2000" height="34" preserveAspectRatio="none"/>
