@@ -1,0 +1,8 @@
+- keyname: usb_rock
+  field_type: select
+  name: USB pet rock
+  description: Plug your rock in. It does nothing, faster.
+  options:
+    - 'No': 'no'
+    - 'Yes': 'yes'
+  default: 'no'
