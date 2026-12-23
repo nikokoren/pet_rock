@@ -1,6 +1,32 @@
 # Pet Rock TODO
 
-- [ ] Rework the Easter eggs. Review the existing events and their frequency, timing, precedence, captions and visuals. Explore new ideas, keeping the humor subtle and the rock recognizable. Test normal and USB variants across all layouts.
-- [ ] Rework the rock's age in the title bar. Review how geological age and time since adoption are calculated, formatted and presented, including singular/plural wording, compact units and fit on all four layouts. Decide how to display age alongside special-event titles.
+## 1. Easter egg overhaul
 
-Both items are open for design discussion before implementation.
+- [ ] Brainstorm more genuinely funny and unexpected Easter eggs, including rare events that reward long-term ownership.
+- [ ] Revisit existing jokes, captions and visual assets.
+- [ ] Decide on frequency, timing, seasonal events and adoption milestones.
+- [ ] Handle overlapping events and their precedence.
+- [ ] Test Easter eggs with both normal and USB rocks across all four layouts.
+
+Keep the humor subtle and the rock recognizable.
+
+## 2. Age display overhaul
+
+- [x] Shorten age formatting in narrow layouts.
+- [x] Shorten special-event titles in narrow layouts.
+- [ ] Rethink how geological age and time since adoption are presented together, including on special-event days.
+- [ ] Review age calculation, singular/plural wording and number formatting.
+- [ ] Decide whether adoption time should eventually progress from days to months and years.
+- [ ] Retain the humor while accommodating rocks of vastly different ages and all four layouts.
+
+## 3. TRMNL review follow-up
+
+- [x] Fix half-vertical age truncation using the quadrant's compact format.
+- [x] Introduce compact Easter egg titles.
+- [x] Replace the USB dropdown with a native boolean switch.
+- [x] Maintain backward compatibility with existing settings.
+- [x] Run local logic tests and commit changes to GitHub.
+- [ ] Apply the changes to the live TRMNL recipe.
+- [ ] Verify on OG and X, including portrait layouts, long ages, surprise days and both USB settings.
+
+The broader Easter egg and age display designs remain open for discussion. The local compatibility fixes are complete; live device rendering still needs verification.
