@@ -4,5 +4,5 @@
 <div class="title_bar">
   <img class="image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTIgMTZRMyA3IDExIDVRMjEgNCAyMiAxNFEyMiAyMCAxMiAyMFEyIDIxIDIgMTZaIi8+PC9zdmc+">
   <span class="title">{{ short_title }}</span>
-  <span class="instance">{{ mya }} million years and {{ days }} {{ day_word }}</span>
+  <span class="instance">{{ mya }}M yrs, {{ days }} {{ day_word }}</span>
 </div>
