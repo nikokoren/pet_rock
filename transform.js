@@ -53,6 +53,18 @@ function run(input) {
   else if (days === 7) title = "Good rock";
   else if (days === 42) title = "Stay. Very good.";
 
+  // Compact titles for narrow title bars; keep full titles on wider layouts.
+  var shortTitles = {
+    "Welcome home": "Welcome",
+    "Happy adoption day": "Gotcha day",
+    "Rock escaped": "Escaped",
+    "Merry Rockmas": "Rockmas",
+    "Roll over. Good rock.": "Roll over",
+    "Stay. Very good.": "Stay."
+  };
+  // Accept both new booleans and legacy select values during migration.
+  var usbEnabled = fields.usb_rock === true || fields.usb_rock === "true" || fields.usb_rock === "yes";
+
   var box = ROCKS[rock];
   var plug = USB_PLACEMENTS[rock];
   var rolled = egg === "rollover";
@@ -62,8 +74,8 @@ function run(input) {
     day_word: days === 1 ? "day" : "days",
     egg: egg,
     title: title,
-    short_title: title === plain ? "Rock" : title,
-    usb: fields.usb_rock === "yes" ? "yes" : "no",
+    short_title: title === plain ? "Rock" : (shortTitles[title] || title),
+    usb: usbEnabled ? "yes" : "no",
     img: BASE + rock + ".png",
     hat_y: box[0] - 86,
     usb_img: BASE + "usb-cable.png",
