@@ -11,6 +11,13 @@
 <image href="{{ img }}" x="80" y="55" width="440" height="300" transform="{{ pose }}"/>
 {% if egg == "birthday" %}
 <image href="{{ base }}party_hat.png" x="{{ hat_x | minus: 33 }}" y="{{ hat_y | minus: 80 }}" width="66" height="94"/>
+{% elsif egg == "eyes" %}
+<g transform="translate({{ eye_x }} {{ eye_y }})">
+<circle cx="-29" cy="3" r="29.5" opacity="0.4"/>
+<circle cx="32" cy="3" r="29.5" opacity="0.4"/>
+<image href="{{ base }}googly_left.png" x="-60" y="-29" width="58" height="58"/>
+<image href="{{ base }}googly_right.png" x="2" y="-29" width="58" height="58"/>
+</g>
 {% elsif egg == "santa" %}
 <image href="{{ base }}santa_hat.png" x="{{ hat_x | minus: 70 }}" y="{{ hat_y | minus: 84 }}" width="140" height="120"/>
 {% endif %}

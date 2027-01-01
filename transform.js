@@ -1,4 +1,4 @@
-// TEST: put an egg name from EGGS here (for example "halloween") to force it. Leave "" when live.
+// TEST: put an egg name from EGGS here (for example "halloween"), or "eyes", to force it. Leave "" when live.
 var TEST = "";
 // Change BASE if your repo or branch has a different name.
 var BASE = "https://raw.githubusercontent.com/nikokoren/pet_rock/main/rocks/";
@@ -13,13 +13,15 @@ var TYPES = {
 var ROCKS = ["basalt_1", "basalt_2", "basalt_3", "basalt_4", "granite_1", "granite_2", "granite_3", "granite_4", "sandstone_1", "sandstone_2", "sandstone_3", "sandstone_4", "limestone_1", "limestone_2", "limestone_3", "limestone_4", "gneiss_1", "gneiss_2", "gneiss_3", "gneiss_4"];
 // [x, y] of the highest point of each rock, used to seat the hats
 var HATS = {"basalt_1":[319,106],"basalt_2":[410,88],"basalt_3":[212,159],"basalt_4":[270,85],"granite_1":[282,108],"granite_2":[463,85],"granite_3":[304,165],"granite_4":[234,86],"sandstone_1":[294,105],"sandstone_2":[196,102],"sandstone_3":[308,172],"sandstone_4":[246,98],"limestone_1":[312,101],"limestone_2":[210,98],"limestone_3":[215,160],"limestone_4":[369,85],"gneiss_1":[307,89],"gneiss_2":[452,91],"gneiss_3":[282,157],"gneiss_4":[336,85]};
+// [x, y] of the middle between the googly eyes
+var EYES = {"basalt_1":[303,146],"basalt_2":[381,155],"basalt_3":[294,212],"basalt_4":[291,131],"granite_1":[288,149],"granite_2":[426,158],"granite_3":[300,206],"granite_4":[273,149],"sandstone_1":[300,149],"sandstone_2":[213,170],"sandstone_3":[300,218],"sandstone_4":[282,149],"limestone_1":[309,140],"limestone_2":[228,179],"limestone_3":[294,209],"limestone_4":[333,146],"gneiss_1":[303,134],"gneiss_2":[414,158],"gneiss_3":[294,206],"gneiss_4":[315,134]};
 // [normal x, normal y, rolled x, rolled y] for the shared USB sprite
 var USB_PLACEMENTS = {"basalt_1":[466,218,424,210],"basalt_2":[485,218,285,238],"basalt_3":[483,218,473,199],"basalt_4":[453,221,419,218],"granite_1":[457,218,431,217],"granite_2":[483,218,421,168],"granite_3":[480,218,456,181],"granite_4":[466,221,431,217],"sandstone_1":[454,218,421,217],"sandstone_2":[467,240,452,217],"sandstone_3":[482,218,473,175],"sandstone_4":[482,218,423,217],"limestone_1":[462,218,416,217],"limestone_2":[432,235,434,217],"limestone_3":[477,218,472,190],"limestone_4":[469,218,356,230],"gneiss_1":[473,218,436,214],"gneiss_2":[468,218,405,185],"gneiss_3":[482,218,462,204],"gneiss_4":[459,218,418,215]};
 
 // Vertical translation after rotation, preserving the original contact height.
 var ROLL_SHIFT = {"basalt_1":33,"basalt_2":14,"basalt_3":86,"basalt_4":12,"gneiss_1":16,"gneiss_2":17,"gneiss_3":84,"gneiss_4":12,"granite_1":35,"granite_2":12,"granite_3":92,"granite_4":13,"limestone_1":28,"limestone_2":25,"limestone_3":87,"limestone_4":12,"sandstone_1":32,"sandstone_2":28,"sandstone_3":98,"sandstone_4":25};
 
-// [title, short title for narrow layouts]
+// [title, short title for narrow layouts]. "eyes" is not listed on purpose: it keeps the normal title.
 var EGGS = {
   birthday: ["Happy adoption day", "Gotcha day"],
   april: ["Rock escaped", "Escaped"],
@@ -72,6 +74,7 @@ function surpriseEgg(day, adopted, seed, usb) {
     taken[from + k] = name;
   }
   place("moved", dayNumber(y, 0, 1), dayNumber(y + 1, 0, 1));
+  place("eyes", dayNumber(y, 0, 1), dayNumber(y + 1, 0, 1));
   if (usb) {
     place("update", dayNumber(y, 0, 1), dayNumber(y, 6, 1));
     place("update", dayNumber(y, 6, 1), dayNumber(y + 1, 0, 1));
@@ -130,6 +133,8 @@ function run(input) {
     img: BASE + rock + ".png",
     hat_x: HATS[rock][0],
     hat_y: HATS[rock][1],
+    eye_x: EYES[rock][0],
+    eye_y: EYES[rock][1],
     base: BASE,
     hello: "Congrats! Your household just gained a " + plain.slice(4) + ".",
     usb_img: BASE + "usb-cable.png",
