@@ -1,8 +1,12 @@
 <div class="layout layout--col layout--center">
-  {% render "pet_rock", egg: egg, usb: usb, img: img, hat_y: hat_y, plug_x: plug_x, plug_y: plug_y, usb_img: usb_img, roll_y: roll_y %}
+  {% render "pet_rock", egg: egg, usb: usb, img: img, hat_x: hat_x, hat_y: hat_y, base: base, plug_x: plug_x, plug_y: plug_y, usb_img: usb_img, pose: pose %}
 </div>
 <div class="title_bar">
   <img class="image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTIgMTZRMyA3IDExIDVRMjEgNCAyMiAxNFEyMiAyMCAxMiAyMFEyIDIxIDIgMTZaIi8+PC9zdmc+">
+  {% if days == 0 %}
+  <span class="title">{{ hello }}</span>
+  {% else %}
   <span class="title">{{ title }}</span>
   <span class="instance">{{ mya }} million years and {{ days }} {{ day_word }}</span>
+  {% endif %}
 </div>

@@ -1,3 +1,15 @@
+- keyname: about
+  field_type: author_bio
+  name: About This Plugin
+  description: >-
+    The pet that needs no food, no water and no attention. Adopt your own rock,
+    picked just for you on day one, and let it keep you company on your desk.
+    It will never bark, shed or ask for a walk. The title bar counts its age in
+    millions of years, plus the days you have had it. Prefer a more modern
+    companion? Switch on the USB pet rock. Check in now and then. Good rocks
+    have surprises.
+  email_address: isarworks@gmail.com
+  category: humor,nature
 - keyname: usb_rock
   field_type: boolean
   name: USB pet rock
